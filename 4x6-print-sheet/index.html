@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Many Passport Photos Fit on a 4x6 Print? Layout for 61 countries</title>
+<meta name="description" content="Pick a country or type a photo size in mm: see how many passport photos fit on one 4x6 inch (10 x 15 cm) print, in which orientation, with a drawn layout. Same rule as our print sheet. Free, in your browser.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+.sheet{position:relative;background:#fff;border:2px solid var(--ink);margin:16px auto;max-width:100%}
+.ph{position:absolute;background:#e9dfcc;border:1px dashed var(--stamp)}
+.big{font:800 44px/1 Fraunces,serif;color:var(--stamp)}
+input[type=number]{width:110px;font:inherit;padding:8px;border:1.5px solid var(--ink)}
+</style>
+</head>
+<body><main>
+<h1>How many passport photos fit on a <span>4x6 print</span>?</h1>
+<p class="lead">A 4x6 inch print (10 x 15 cm) costs well under a dollar at most photo kiosks and drugstores. Fit several passport photos on it and you have spares for the next application. Pick your document to see how many fit and how they are laid out.</p>
+<div class="card">
+<label for="doc">Document</label>
+<select id="doc"><option value="0">United Kingdom (35 x 45 mm)</option><option value="1">France (35 x 45 mm)</option><option value="2">Canada (50 x 70 mm)</option><option value="3">EU / Schengen (35 x 45 mm)</option><option value="4" selected>United States (50.8 x 50.8 mm)</option><option value="5">India (50.8 x 50.8 mm)</option><option value="6">India · passport size photo (35 x 45 mm)</option><option value="7">Germany (35 x 45 mm)</option><option value="8">China (33 x 48 mm)</option><option value="9">Japan (35 x 45 mm)</option><option value="10">Japan · 履歴書 resume photo (30 x 40 mm)</option><option value="11">Brazil (50 x 70 mm)</option><option value="12">Brasil · foto 3x4 (30 x 40 mm)</option><option value="13">Russia (35 x 45 mm)</option><option value="14">Indonesia (40 x 60 mm)</option><option value="15">Australia (35 x 45 mm)</option><option value="16">New Zealand (35 x 45 mm)</option><option value="17">Mexico (35 x 45 mm)</option><option value="18">Spain (26 x 32 mm)</option><option value="19">Italy (35 x 45 mm)</option><option value="20">Netherlands (35 x 45 mm)</option><option value="21">Sweden (35 x 45 mm)</option><option value="22">Norway (35 x 45 mm)</option><option value="23">Poland (35 x 45 mm)</option><option value="24">Türkiye (50 x 60 mm)</option><option value="25">Portugal (35 x 45 mm)</option><option value="26">Ireland (35 x 45 mm)</option><option value="27">Belgium (35 x 45 mm)</option><option value="28">Switzerland (35 x 45 mm)</option><option value="29">Austria (35 x 45 mm)</option><option value="30">Denmark (35 x 45 mm)</option><option value="31">Finland (36 x 47 mm)</option><option value="32">Greece (35 x 45 mm)</option><option value="33">Czechia (35 x 45 mm)</option><option value="34">Romania (35 x 45 mm)</option><option value="35">Hungary (35 x 45 mm)</option><option value="36">Ukraine (35 x 45 mm)</option><option value="37">Egypt (35 x 45 mm)</option><option value="38">Nigeria (35 x 45 mm)</option><option value="39">South Africa (35 x 45 mm)</option><option value="40">Saudi Arabia (35 x 45 mm)</option><option value="41">United Arab Emirates (35 x 45 mm)</option><option value="42">Qatar (35 x 45 mm)</option><option value="43">Morocco (35 x 45 mm)</option><option value="44">Kenya (35 x 45 mm)</option><option value="45">Israel (35 x 45 mm)</option><option value="46">South Korea (35 x 45 mm)</option><option value="47">Thailand (35 x 45 mm)</option><option value="48">Vietnam (40 x 60 mm)</option><option value="49">Philippines (35 x 45 mm)</option><option value="50">Philippines · 1x1 ID picture (25.4 x 25.4 mm)</option><option value="51">Hong Kong · HKSAR passport (40 x 50 mm)</option><option value="52">Malaysia (35 x 50 mm)</option><option value="53">Singapore (35 x 45 mm)</option><option value="54">Pakistan (35 x 45 mm)</option><option value="55">Bangladesh (35 x 45 mm)</option><option value="56">Nepal (35 x 45 mm)</option><option value="57">Argentina (35 x 45 mm)</option><option value="58">Chile (35 x 45 mm)</option><option value="59">Colombia (35 x 45 mm)</option><option value="60">Peru (35 x 45 mm)</option><option value="c">Custom size in mm</option></select>
+<div id="cust" hidden><label>Width and height (mm)</label><input id="cw" type="number" min="5" step="any" value="35"> x <input id="chh" type="number" min="5" step="any" value="45"></div>
+<p><span class="big" id="n">0</span> photos per 4x6 print</p>
+<div class="row"><span>Layout</span><b id="lay">-</b></div>
+<div class="row"><span>Sheet orientation</span><b id="ori">-</b></div>
+<div class="row"><span>Gap between photos</span><b id="gap">-</b></div>
+<div class="row"><span>Photo size at 300 DPI</span><b id="px">-</b></div>
+<div id="sheet" class="sheet" aria-hidden="true"></div>
+</div>
+<h2>How the layout is chosen</h2>
+<p>The sheet is 6 x 4 inches at 300 DPI, so 1800 x 1200 pixels. Each photo is converted to pixels at the same 300 DPI (35 mm is 413 px). The calculator tries the sheet in landscape and in portrait, first with about 1 mm (12 px) between photos so they are easy to cut, then edge to edge. It keeps whichever fits the most photos, and only drops the gap when the gap would cost a photo. Columns = (sheet width + gap) / (photo width + gap), rounded down, and the same for rows.</p>
+<p>Print the file at 100 % or "actual size", never "fit to page", or every photo shrinks and gets rejected.</p>
+<h2>All 61 formats at a glance</h2>
+<table><tr><th>Photo size</th><th>Per 4x6 print</th><th>Used by</th></tr>
+<tr><td>35 x 45 mm</td><td><b>8</b> (4 x 2)</td><td>United Kingdom, France, EU / Schengen, India · passport size photo, Germany, Japan and 40 more</td></tr>
+<tr><td>50 x 70 mm</td><td><b>4</b> (2 x 2)</td><td>Canada, Brazil</td></tr>
+<tr><td>2 x 2 in</td><td><b>6</b> (3 x 2, edge to edge)</td><td>United States, India</td></tr>
+<tr><td>30 x 40 mm</td><td><b>10</b> (5 x 2, edge to edge)</td><td>Japan · 履歴書 resume photo, Brasil · foto 3x4</td></tr>
+<tr><td>40 x 60 mm</td><td><b>4</b> (2 x 2)</td><td>Indonesia, Vietnam</td></tr>
+<tr><td>33 x 48 mm</td><td><b>9</b> (3 x 3)</td><td>China</td></tr>
+<tr><td>26 x 32 mm</td><td><b>15</b> (5 x 3)</td><td>Spain</td></tr>
+<tr><td>50 x 60 mm</td><td><b>4</b> (2 x 2)</td><td>Türkiye</td></tr>
+<tr><td>36 x 47 mm</td><td><b>8</b> (4 x 2)</td><td>Finland</td></tr>
+<tr><td>1 x 1 in</td><td><b>24</b> (6 x 4, edge to edge)</td><td>Philippines · 1x1 ID picture</td></tr>
+<tr><td>40 x 50 mm</td><td><b>6</b> (3 x 2)</td><td>Hong Kong · HKSAR passport</td></tr>
+<tr><td>35 x 50 mm</td><td><b>8</b> (4 x 2)</td><td>Malaysia</td></tr>
+</table>
+<p class="note">Sizes come from the official pages listed for each document in the app. Not sure your photo will pass? Check the <a href="../">passport photo size checker</a> and the <a href="../head-size/">head size calculator</a>.</p>
+<div class="app">
+<p><b>Want the sheet made for you?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3D4x6-print-sheet">Passport Photo Maker for Android</a> crops your selfie to the official size and builds this exact 4x6 print sheet with cut guides, as a 300 DPI JPEG or an A4 PDF. The preview is free, you pay in the app only for the files you export (single photo or print sheet). Processing stays on your phone.</p>
+</div>
+</main>
+<script>
+const D=[["United Kingdom", 35.0, 45.0], ["France", 35.0, 45.0], ["Canada", 50.0, 70.0], ["EU / Schengen", 35.0, 45.0], ["United States", 50.8, 50.8], ["India", 50.8, 50.8], ["India · passport size photo", 35.0, 45.0], ["Germany", 35.0, 45.0], ["China", 33.0, 48.0], ["Japan", 35.0, 45.0], ["Japan · 履歴書 resume photo", 30.0, 40.0], ["Brazil", 50.0, 70.0], ["Brasil · foto 3x4", 30.0, 40.0], ["Russia", 35.0, 45.0], ["Indonesia", 40.0, 60.0], ["Australia", 35.0, 45.0], ["New Zealand", 35.0, 45.0], ["Mexico", 35.0, 45.0], ["Spain", 26.0, 32.0], ["Italy", 35.0, 45.0], ["Netherlands", 35.0, 45.0], ["Sweden", 35.0, 45.0], ["Norway", 35.0, 45.0], ["Poland", 35.0, 45.0], ["Türkiye", 50.0, 60.0], ["Portugal", 35.0, 45.0], ["Ireland", 35.0, 45.0], ["Belgium", 35.0, 45.0], ["Switzerland", 35.0, 45.0], ["Austria", 35.0, 45.0], ["Denmark", 35.0, 45.0], ["Finland", 36.0, 47.0], ["Greece", 35.0, 45.0], ["Czechia", 35.0, 45.0], ["Romania", 35.0, 45.0], ["Hungary", 35.0, 45.0], ["Ukraine", 35.0, 45.0], ["Egypt", 35.0, 45.0], ["Nigeria", 35.0, 45.0], ["South Africa", 35.0, 45.0], ["Saudi Arabia", 35.0, 45.0], ["United Arab Emirates", 35.0, 45.0], ["Qatar", 35.0, 45.0], ["Morocco", 35.0, 45.0], ["Kenya", 35.0, 45.0], ["Israel", 35.0, 45.0], ["South Korea", 35.0, 45.0], ["Thailand", 35.0, 45.0], ["Vietnam", 40.0, 60.0], ["Philippines", 35.0, 45.0], ["Philippines · 1x1 ID picture", 25.4, 25.4], ["Hong Kong · HKSAR passport", 40.0, 50.0], ["Malaysia", 35.0, 50.0], ["Singapore", 35.0, 45.0], ["Pakistan", 35.0, 45.0], ["Bangladesh", 35.0, 45.0], ["Nepal", 35.0, 45.0], ["Argentina", 35.0, 45.0], ["Chile", 35.0, 45.0], ["Colombia", 35.0, 45.0], ["Peru", 35.0, 45.0]];
+const $=id=>document.getElementById(id);
+function fit(sw,sh,pw,ph,gap){return {sw,sh,gap,cols:Math.max(0,Math.floor((sw+gap)/(pw+gap))),rows:Math.max(0,Math.floor((sh+gap)/(ph+gap)))}}
+function best(wMm,hMm,dpi){dpi=dpi||300;const pw=Math.round(wMm/25.4*dpi),ph=Math.round(hMm/25.4*dpi);let b=null;
+ for(const gap of [12,0])for(const l of [fit(dpi*6,dpi*4,pw,ph,gap),fit(dpi*4,dpi*6,pw,ph,gap)])if(!b||l.cols*l.rows>b.cols*b.rows)b=l;
+ b.pw=pw;b.ph=ph;b.count=b.cols*b.rows;return b}
+function render(){
+ const v=$("doc").value;$("cust").hidden=v!=="c";
+ const w=v==="c"?+$("cw").value:D[v][1],h=v==="c"?+$("chh").value:D[v][2];
+ if(!(w>0&&h>0)){$("n").textContent="0";return}
+ const b=best(w,h);
+ $("n").textContent=b.count;$("lay").textContent=b.cols+" columns x "+b.rows+" rows";
+ $("ori").textContent=b.sw>b.sh?"landscape (6 x 4 in)":"portrait (4 x 6 in)";
+ $("gap").textContent=b.count?(b.gap?"about 1 mm":"none, edge to edge"):"-";
+ $("px").textContent=b.pw+" x "+b.ph+" px";
+ const s=$("sheet");const W=b.sw/1800*(b.sw>b.sh?360:240),sc=W/b.sw;
+ s.style.width=W+"px";s.style.height=(b.sh*sc)+"px";s.innerHTML="";
+ const gw=b.cols*b.pw+(b.cols-1)*b.gap,gh=b.rows*b.ph+(b.rows-1)*b.gap,ox=(b.sw-gw)/2,oy=(b.sh-gh)/2;
+ for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){const d=document.createElement("div");d.className="ph";
+  d.style.left=(ox+c*(b.pw+b.gap))*sc+"px";d.style.top=(oy+r*(b.ph+b.gap))*sc+"px";d.style.width=b.pw*sc+"px";d.style.height=b.ph*sc+"px";s.appendChild(d)}
+}
+["doc","cw","chh"].forEach(i=>$(i).addEventListener("input",render));render();
+if(typeof module!=="undefined")module.exports={best,D};
+</script>
+</body>
+</html>
