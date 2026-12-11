@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>証明写真のサイズ確認：パスポート35x45・履歴書30x40をピクセル、mm、DPIでチェック（無料、ブラウザ内）</title>
+<meta name="description" content="パスポート、マイナンバーカード、履歴書、在留カード、米国ビザ用の証明写真が、正しいピクセル数と縦横比になっているかを確認します。写真は端末から送信されません。">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/ja/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/it/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/passport-photo-size-checker/nl/">
+<link rel="alternate" hreflang="ja" href="https://ricco020.github.io/passport-photo-size-checker/ja/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · <a href="../es/">Español</a> · <a href="../pt/">Português</a> · <a href="../fr/">Français</a> · <a href="../de/">Deutsch</a> · <a href="../it/">Italiano</a> · <a href="../nl/">Nederlands</a> · 日本語</p>
+<h1>証明写真の<span>サイズ確認</span></h1>
+<p class="lead">書類を選んで写真を読み込むと、ピクセル数と縦横比が規格に合っているか、何DPIで印刷できるかが一瞬でわかります。処理はすべてブラウザ内で行われ、写真が端末の外に出ることはありません。</p>
+
+<div class="card">
+<label for="doc">書類</label>
+<select id="doc"></select>
+<label for="f">写真（JPEG または PNG）</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">まだ写真が読み込まれていません。</p></div>
+</div>
+
+<h2>このチェッカーで使うサイズ</h2>
+<table>
+<tr><th>書類</th><th>印刷サイズ</th><th>300 DPI での最小ピクセル数</th></tr>
+<tr><td>日本のパスポート</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>マイナンバーカード</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>履歴書</td><td>30 x 40 mm</td><td>355 x 473 px</td></tr>
+<tr><td>在留カード</td><td>30 x 40 mm</td><td>355 x 473 px</td></tr>
+<tr><td>シェンゲンビザ</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>米国のパスポート・ビザ</td><td>2 x 2 インチ（51 x 51 mm）</td><td>600 x 600 px（オンライン申請：正方形、600〜1200 px）</td></tr>
+</table>
+<p class="note">日本のパスポートのサイズは、アプリが参照している外務省のページに基づきます。マイナンバーカード、履歴書、在留カード、シェンゲンビザは一般的なサイズです。申請前に必ず公式ページで確認してください：<a href="https://www.mofa.go.jp/mofaj/toko/passport/">外務省（パスポート）</a>、<a href="https://www.kojinbango-card.go.jp/">マイナンバーカード総合サイト</a>、<a href="https://www.moj.go.jp/isa/">出入国在留管理庁</a>、<a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">米国国務省</a>。シェンゲンビザは渡航先の国の領事館の規則が適用されます。履歴書の写真に公式の規格はなく、企業から指定があればそれに従ってください。</p>
+
+<h2>印刷サイズの計算方法</h2>
+<p>300 DPI（写真店の一般的な設定）で印刷するには、1 mm あたり約 11.8 ピクセルが必要です。35 x 45 mm の写真には最低 414 x 532 px、30 x 40 mm（履歴書、在留カード）には 355 x 473 px、米国の 2 x 2 インチには 600 x 600 px が必要です。これより小さいとプリントがぼやけ、受け付けられないことがあります。縦横比も合わせる必要があります：35 x 45 は横 0.778 対 縦 1、30 x 40 は 0.75、米国の規格は正方形です。</p>
+
+<div class="app">
+<p><b>確認だけでなく、写真そのものを作りたいですか？</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=ja&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-ja">Android 用 Passport Photo Maker</a> は、自撮り写真をこれらのサイズと顔の比率に合わせてトリミングし、印刷用のシートを作ります。オフラインで動作します。</p>
+</div>
+<p class="note">次のステップ（英語）：<a href="../head-size/">顔の大きさの計算</a>と、<a href="../4x6-print-sheet/">はがきサイズ（4x6 インチ）の印画紙に何枚入るか</a>。</p>
+<p class="note">Play3rs 作成。このページは何も保存・送信しません。</p>
+<script>
+const D=[
+ {id:"jp",n:"日本のパスポート（縦45 x 横35 mm）",w:35,h:45},
+ {id:"mn",n:"マイナンバーカード（縦4.5 x 横3.5 cm）",w:35,h:45},
+ {id:"rr",n:"履歴書（縦4 x 横3 cm）",w:30,h:40},
+ {id:"zr",n:"在留カード（縦4 x 横3 cm）",w:30,h:40},
+ {id:"sc",n:"シェンゲンビザ（縦45 x 横35 mm）",w:35,h:45},
+ {id:"us",n:"米国のパスポート・ビザ（2 x 2 インチ）",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('あなたの写真',W+' x '+H+' px');
+ h+=row('縦横比',have.toFixed(3)+'（必要：'+need.toFixed(3)+'）',dev<=1.5?'pass':'fail');
+ h+=row('300 DPI で印刷するための最小値',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('印刷品質：'+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('オンライン申請の規則','正方形、'+d.dig.min+'〜'+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('オンライン申請の規則','最低 '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">印刷する前に必要な縦横比にトリミングしてください。そうしないと、写真店で引き伸ばされたり切り取られたりします。</p>';
+ h+='<p class="note">ここで確認するのはサイズと縦横比だけです。顔の大きさ、照明、背景、表情は窓口で判断されます：下の表と比べてください。</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>
