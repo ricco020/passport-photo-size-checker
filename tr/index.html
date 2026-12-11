@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biyometrik fotoğraf boyutu kontrolü: pasaport ve kimlik 50x60, vesikalık 45x60 (piksel, mm, DPI, ücretsiz)</title>
+<meta name="description" content="Pasaport, kimlik kartı, vesikalık veya vize fotoğrafınızın doğru piksel boyutunda ve oranda olup olmadığını Türkiye, Schengen vizesi ve ABD için kontrol edin. Fotoğraf cihazınızdan çıkmaz.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/tr/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/it/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/passport-photo-size-checker/nl/">
+<link rel="alternate" hreflang="ja" href="https://ricco020.github.io/passport-photo-size-checker/ja/">
+<link rel="alternate" hreflang="ko" href="https://ricco020.github.io/passport-photo-size-checker/ko/">
+<link rel="alternate" hreflang="pl" href="https://ricco020.github.io/passport-photo-size-checker/pl/">
+<link rel="alternate" hreflang="sv" href="https://ricco020.github.io/passport-photo-size-checker/sv/">
+<link rel="alternate" hreflang="tr" href="https://ricco020.github.io/passport-photo-size-checker/tr/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · <a href="../es/">Español</a> · <a href="../pt/">Português</a> · <a href="../fr/">Français</a> · <a href="../de/">Deutsch</a> · <a href="../it/">Italiano</a> · <a href="../nl/">Nederlands</a> · <a href="../ja/">日本語</a> · <a href="../ko/">한국어</a> · <a href="../pl/">Polski</a> · <a href="../sv/">Svenska</a> · Türkçe</p>
+<h1>Biyometrik fotoğraf <span>boyutu kontrolü</span></h1>
+<p class="lead">Belgeyi seçin, fotoğrafınızı yükleyin ve piksel boyutu ile oranın formata uyup uymadığını, hangi kalitede basılacağını bir saniyede görün. Her şey tarayıcınızda olur: fotoğraf cihazınızdan asla çıkmaz.</p>
+
+<div class="card">
+<label for="doc">Belge</label>
+<select id="doc"></select>
+<label for="f">Fotoğraf (JPEG veya PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">Henüz fotoğraf yüklenmedi.</p></div>
+</div>
+
+<h2>Bu aracın kullandığı boyutlar</h2>
+<table>
+<tr><th>Belge</th><th>Baskı boyutu</th><th>300 DPI için en az piksel</th></tr>
+<tr><td>Türkiye, pasaport ve kimlik kartı</td><td>50 x 60 mm</td><td>591 x 709 px</td></tr>
+<tr><td>Vesikalık fotoğraf</td><td>45 x 60 mm</td><td>532 x 709 px</td></tr>
+<tr><td>Schengen vizesi</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>ABD, pasaport ve vize</td><td>2 x 2 inç (51 x 51 mm)</td><td>600 x 600 px (çevrimiçi: kare, 600 ile 1200 px arası)</td></tr>
+</table>
+<p class="note">Türkiye pasaport ve kimlik kartı boyutu, uygulamanın kaynak aldığı NVİ sayfasına dayanır. Vesikalık ve Schengen vizesi yaygın kullanılan boyutlardır. Başvurudan önce her zaman resmi sayfayı kontrol edin: <a href="https://www.nvi.gov.tr/">Nüfus ve Vatandaşlık İşleri</a>, <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">ABD Dışişleri Bakanlığı</a>. Schengen vizesi için gidilecek ülkenin konsolosluğunun kuralı geçerlidir.</p>
+
+<h2>Baskı boyutu nasıl hesaplanır</h2>
+<p>300 DPI ile basılan bir fotoğraf (fotoğrafçıların olağan ayarı) milimetre başına yaklaşık 11,8 piksel ister. 50 x 60 mm biyometrik fotoğraf en az 591 x 709 px, 45 x 60 mm vesikalık 532 x 709 px, 35 x 45 mm Schengen 414 x 532 px, ABD 2 x 2 inç 600 x 600 px gerektirir. Bunun altında baskı bulanık çıkar ve reddedilebilir. Oran da uymalıdır: 50 x 60 genişlik 0,833 yükseklik 1, 45 x 60 0,75, ABD formatı tam karedir.</p>
+
+<div class="app">
+<p><b>Fotoğrafı sadece kontrol etmek değil, çekmek mi istiyorsunuz?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=tr&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-tr">Android için Passport Photo Maker</a> bir özçekimi bu boyutlara ve baş oranlarına göre kırpar ve basılacak bir sayfa hazırlar. Çevrimdışı çalışır.</p>
+</div>
+<p class="note">Sonraki adım (İngilizce): <a href="../head-size/">baş boyutu hesaplama</a> ve <a href="../4x6-print-sheet/">10 x 15 cm baskıya kaç fotoğraf sığar</a>.</p>
+<p class="note">Play3rs tarafından yapıldı. Bu sayfa hiçbir şey kaydetmez veya göndermez.</p>
+<script>
+const D=[
+ {id:"tr",n:"Türkiye, pasaport ve kimlik kartı (50 x 60 mm)",w:50,h:60},
+ {id:"vs",n:"Vesikalık fotoğraf (45 x 60 mm)",w:45,h:60},
+ {id:"sc",n:"Schengen vizesi (35 x 45 mm)",w:35,h:45},
+ {id:"us",n:"ABD, pasaport ve vize (2 x 2 inç)",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('Fotoğrafınız',W+' x '+H+' px');
+ h+=row('Oran',have.toFixed(3)+' (gereken '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('300 DPI baskı için en az',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Baskı kalitesi: '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Çevrimiçi başvuru kuralı','kare, '+d.dig.min+' ile '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Çevrimiçi başvuru kuralı','en az '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Baskıdan önce fotoğrafı gereken orana kırpın, yoksa fotoğrafçı onu uzatır veya keser.</p>';
+ h+='<p class="note">Burada yalnızca boyut ve oran kontrol edilir. Baş boyutu, ışık, arka plan ve ifade başvuru yerinde değerlendirilir: aşağıdaki tabloyla karşılaştırın.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>
