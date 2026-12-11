@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vérifier la taille d'une photo d'identité 35x45 : pixels, mm et DPI (gratuit, dans le navigateur)</title>
+<meta name="description" content="Vérifiez si votre photo d'identité, de passeport ou de visa a la bonne taille en pixels et le bon rapport pour la France, la Belgique, la Suisse, le Canada, le Maroc, le visa Schengen et les États-Unis. La photo ne quitte pas votre appareil.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/fr/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/de/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · <a href="../es/">Español</a> · <a href="../pt/">Português</a> · Français · <a href="../de/">Deutsch</a></p>
+<h1>Vérifier la taille d'une <span>photo d'identité</span></h1>
+<p class="lead">Choisissez le document, chargez votre photo et voyez en une seconde si sa taille en pixels et son rapport correspondent au format, et avec quelle qualité elle sera imprimée. Tout se passe dans votre navigateur : la photo ne quitte jamais votre appareil.</p>
+
+<div class="card">
+<label for="doc">Document</label>
+<select id="doc"></select>
+<label for="f">Photo (JPEG ou PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">Aucune photo chargée pour l'instant.</p></div>
+</div>
+
+<h2>Tailles utilisées par ce vérificateur</h2>
+<table>
+<tr><th>Document</th><th>Taille imprimée</th><th>Pixels minimum à 300 DPI</th></tr>
+<tr><td>France, passeport et CNI</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Belgique, passeport et carte d'identité</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Suisse, passeport et carte d'identité</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Canada, passeport</td><td>50 x 70 mm</td><td>591 x 827 px</td></tr>
+<tr><td>Maroc, passeport</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Visa Schengen</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>États-Unis, passeport et visa</td><td>2 x 2 po (51 x 51 mm)</td><td>600 x 600 px (en ligne : carrée, de 600 à 1200 px)</td></tr>
+</table>
+<p class="note">Pour la France et le Canada, ce sont les tailles des pages officielles relevées dans l'app : en France la tête mesure de 32 à 36 mm du menton au sommet du crâne, sur fond clair mais pas blanc, au Canada de 31 à 36 mm. Pour les autres pays, ce sont les tailles habituelles du format. Vérifiez toujours sur la page officielle avant la demande : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10619">Service-Public.gouv.fr</a>, <a href="https://diplomatie.belgium.be/">Affaires étrangères (Belgique)</a>, <a href="https://www.schweizerpass.admin.ch/">schweizerpass.admin.ch</a>, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html">Canada.ca</a>, <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">Département d'État (États-Unis)</a>. Pour un visa Schengen, c'est la règle du consulat du pays de destination qui s'applique. En France, la photo est souvent remplacée par un code e-photo de photographe ou de cabine agréée : regardez si votre mairie l'exige.</p>
+
+<h2>Comment la taille d'impression est calculée</h2>
+<p>Une photo imprimée à 300 DPI (le réglage habituel d'un labo) demande environ 11,8 pixels par millimètre. Une 35 x 45 mm demande au moins 414 x 532 px, une 50 x 70 mm (Canada) 591 x 827 px, et la 2 x 2 pouces des États-Unis 600 x 600. En dessous, le tirage sort flou et peut être refusé. Le rapport doit aussi correspondre : 35 x 45 donne 0,778 de largeur pour 1 de hauteur, 50 x 70 donne 0,714, et le format américain est exactement carré.</p>
+
+<div class="app">
+<p><b>Besoin de faire la photo, pas seulement de la vérifier ?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=fr&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-fr">Passport Photo Maker pour Android</a> recadre un selfie dans ces tailles et proportions de tête, et monte une planche à imprimer. Fonctionne hors ligne.</p>
+</div>
+<p class="note">Étape suivante (en anglais) : <a href="../head-size/">calcul de la taille de la tête</a> et <a href="../4x6-print-sheet/">combien de photos tiennent sur un tirage 10 x 15 cm</a>.</p>
+<p class="note">Fait par Play3rs. Cette page n'enregistre ni n'envoie rien.</p>
+<script>
+const D=[
+ {id:"fr",n:"France, passeport et carte d'identité (35 x 45 mm)",w:35,h:45},
+ {id:"be",n:"Belgique, passeport et carte d'identité (35 x 45 mm)",w:35,h:45},
+ {id:"ch",n:"Suisse, passeport et carte d'identité (35 x 45 mm)",w:35,h:45},
+ {id:"ca",n:"Canada, passeport (50 x 70 mm)",w:50,h:70},
+ {id:"ma",n:"Maroc, passeport (35 x 45 mm)",w:35,h:45},
+ {id:"sc",n:"Visa Schengen (35 x 45 mm)",w:35,h:45},
+ {id:"us",n:"États-Unis, passeport et visa (2 x 2 po)",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('Votre photo',W+' x '+H+' px');
+ h+=row('Rapport',have.toFixed(3)+' (attendu '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('Minimum pour imprimer à 300 DPI',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Qualité d’impression en '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Règle de la demande en ligne','carrée, de '+d.dig.min+' à '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Règle de la demande en ligne','au moins '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Recadrez la photo au bon rapport avant d’imprimer, sinon le labo l’étirera ou la coupera.</p>';
+ h+='<p class="note">Seuls la taille et le rapport sont vérifiés ici. La taille de la tête, la lumière, le fond et l’expression sont jugés au guichet : comparez avec le tableau ci-dessous.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>
