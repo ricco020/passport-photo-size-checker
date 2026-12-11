@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasfoto formaat controleren: 35x45 in pixels, mm en DPI (gratis, in de browser)</title>
+<meta name="description" content="Controleer of je pasfoto voor paspoort, identiteitskaart of visum het juiste formaat in pixels en de juiste verhouding heeft voor Nederland, België, het Schengenvisum en de Verenigde Staten. De foto verlaat je apparaat niet.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/nl/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/it/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/passport-photo-size-checker/nl/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · <a href="../es/">Español</a> · <a href="../pt/">Português</a> · <a href="../fr/">Français</a> · <a href="../de/">Deutsch</a> · <a href="../it/">Italiano</a> · Nederlands</p>
+<h1>Pasfoto <span>formaat controleren</span></h1>
+<p class="lead">Kies het document, laad je foto en zie in een seconde of het formaat in pixels en de verhouding kloppen, en met welke kwaliteit hij wordt afgedrukt. Alles gebeurt in je browser: de foto verlaat nooit je apparaat.</p>
+
+<div class="card">
+<label for="doc">Document</label>
+<select id="doc"></select>
+<label for="f">Foto (JPEG of PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">Nog geen foto geladen.</p></div>
+</div>
+
+<h2>Formaten die deze controle gebruikt</h2>
+<table>
+<tr><th>Document</th><th>Afdrukformaat</th><th>Minimale pixels bij 300 DPI</th></tr>
+<tr><td>Nederland, paspoort en identiteitskaart</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>België, paspoort en identiteitskaart</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Schengenvisum</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Verenigde Staten, paspoort en visum</td><td>2 x 2 inch (51 x 51 mm)</td><td>600 x 600 px (online: vierkant, 600 tot 1200 px)</td></tr>
+</table>
+<p class="note">Dit zijn de gebruikelijke formaten. Alleen het Amerikaanse formaat bevat hier de officiële online regel. Controleer altijd de officiële pagina voor je aanvraag: <a href="https://www.rijksoverheid.nl/onderwerpen/paspoort-en-identiteitskaart">Rijksoverheid</a>, <a href="https://diplomatie.belgium.be/">Buitenlandse Zaken (België)</a>, <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">Amerikaans ministerie van Buitenlandse Zaken</a>. Voor een Schengenvisum geldt de regel van het consulaat van het land van bestemming.</p>
+
+<h2>Zo wordt het afdrukformaat berekend</h2>
+<p>Een foto afgedrukt op 300 DPI (de gebruikelijke instelling van een fotolab) heeft ongeveer 11,8 pixels per millimeter nodig. Een pasfoto van 35 x 45 mm vraagt minstens 414 x 532 px, het Amerikaanse formaat van 2 x 2 inch 600 x 600. Daaronder wordt de afdruk wazig en kan hij worden geweigerd. Ook de verhouding moet kloppen: 35 x 45 geeft 0,778 breedte op 1 hoogte, het Amerikaanse formaat is precies vierkant.</p>
+
+<div class="app">
+<p><b>Moet je de foto nog maken, niet alleen controleren?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=nl&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-nl">Passport Photo Maker voor Android</a> snijdt een selfie bij in deze formaten en hoofdverhoudingen en maakt een vel om af te drukken. Werkt offline.</p>
+</div>
+<p class="note">Volgende stap (in het Engels): <a href="../head-size/">hoofdgrootte berekenen</a> en <a href="../4x6-print-sheet/">hoeveel foto's op een afdruk van 10 x 15 cm passen</a>.</p>
+<p class="note">Gemaakt door Play3rs. Deze pagina bewaart en verstuurt niets.</p>
+<script>
+const D=[
+ {id:"nl",n:"Nederland, paspoort en identiteitskaart (35 x 45 mm)",w:35,h:45},
+ {id:"be",n:"België, paspoort en identiteitskaart (35 x 45 mm)",w:35,h:45},
+ {id:"sc",n:"Schengenvisum (35 x 45 mm)",w:35,h:45},
+ {id:"us",n:"Verenigde Staten, paspoort en visum (2 x 2 inch)",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('Je foto',W+' x '+H+' px');
+ h+=row('Verhouding',have.toFixed(3)+' (nodig '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('Minimum om af te drukken op 300 DPI',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Afdrukkwaliteit op '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Regel voor online aanvraag','vierkant, '+d.dig.min+' tot '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Regel voor online aanvraag','minstens '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Snijd de foto bij op de juiste verhouding voor het afdrukken, anders rekt het lab hem uit of snijdt het hem af.</p>';
+ h+='<p class="note">Hier worden alleen formaat en verhouding gecontroleerd. Hoofdgrootte, licht, achtergrond en uitdrukking beoordeelt de balie: vergelijk met de tabel hieronder.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>

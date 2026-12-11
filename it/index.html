@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificare la dimensione della foto tessera 35x45: pixel, mm e DPI (gratis, nel browser)</title>
+<meta name="description" content="Controlla se la tua foto tessera per passaporto, carta d'identità o visto ha la dimensione in pixel e il rapporto giusti per l'Italia, la Svizzera, il visto Schengen e gli Stati Uniti. La foto non lascia il tuo dispositivo.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/it/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/it/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/passport-photo-size-checker/nl/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · <a href="../es/">Español</a> · <a href="../pt/">Português</a> · <a href="../fr/">Français</a> · <a href="../de/">Deutsch</a> · Italiano · <a href="../nl/">Nederlands</a></p>
+<h1>Verificare la dimensione della <span>foto tessera</span></h1>
+<p class="lead">Scegli il documento, carica la tua foto e vedi in un secondo se dimensione in pixel e rapporto corrispondono al formato, e con quale qualità verrà stampata. Tutto avviene nel browser: la foto non lascia mai il tuo dispositivo.</p>
+
+<div class="card">
+<label for="doc">Documento</label>
+<select id="doc"></select>
+<label for="f">Foto (JPEG o PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">Nessuna foto caricata.</p></div>
+</div>
+
+<h2>Dimensioni usate da questo verificatore</h2>
+<table>
+<tr><th>Documento</th><th>Dimensione stampata</th><th>Pixel minimi a 300 DPI</th></tr>
+<tr><td>Italia, passaporto e carta d'identità</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Svizzera, passaporto e carta d'identità</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Visto Schengen</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Stati Uniti, passaporto e visto</td><td>2 x 2 pollici (51 x 51 mm)</td><td>600 x 600 px (online: quadrata, da 600 a 1200 px)</td></tr>
+</table>
+<p class="note">Sono le dimensioni abituali di ogni formato. Solo il formato USA riporta qui la sua regola online ufficiale. Verifica sempre sulla pagina ufficiale prima della domanda: <a href="https://www.poliziadistato.it/">Polizia di Stato</a>, <a href="https://www.schweizerpass.admin.ch/">schweizerpass.admin.ch</a>, <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">Dipartimento di Stato (USA)</a>. Per un visto Schengen vale la regola del consolato del paese di destinazione.</p>
+
+<h2>Come si calcola la dimensione di stampa</h2>
+<p>Una foto stampata a 300 DPI (l'impostazione abituale di un laboratorio) richiede circa 11,8 pixel per millimetro. Una foto tessera 35 x 45 mm richiede almeno 414 x 532 px, il formato USA 2 x 2 pollici 600 x 600. Sotto questa soglia la stampa esce sfocata e può essere rifiutata. Anche il rapporto deve corrispondere: 35 x 45 dà 0,778 di larghezza per 1 di altezza, il formato USA è esattamente quadrato.</p>
+
+<div class="app">
+<p><b>Ti serve fare la foto, non solo verificarla?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=it&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-it">Passport Photo Maker per Android</a> ritaglia un selfie in queste dimensioni e proporzioni della testa e compone un foglio da stampare. Funziona offline.</p>
+</div>
+<p class="note">Passo successivo (in inglese): <a href="../head-size/">calcolo della dimensione della testa</a> e <a href="../4x6-print-sheet/">quante foto stanno in una stampa 10 x 15 cm</a>.</p>
+<p class="note">Realizzato da Play3rs. Questa pagina non salva e non invia nulla.</p>
+<script>
+const D=[
+ {id:"it",n:"Italia, passaporto e carta d’identità (35 x 45 mm)",w:35,h:45},
+ {id:"ch",n:"Svizzera, passaporto e carta d’identità (35 x 45 mm)",w:35,h:45},
+ {id:"sc",n:"Visto Schengen (35 x 45 mm)",w:35,h:45},
+ {id:"us",n:"Stati Uniti, passaporto e visto (2 x 2 pollici)",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('La tua foto',W+' x '+H+' px');
+ h+=row('Rapporto',have.toFixed(3)+' (richiesto '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('Minimo per stampare a 300 DPI',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Qualità di stampa a '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Regola della domanda online','quadrata, da '+d.dig.min+' a '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Regola della domanda online','almeno '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Ritaglia la foto nel rapporto richiesto prima di stampare, altrimenti il laboratorio la allungherà o la taglierà.</p>';
+ h+='<p class="note">Qui si verificano solo dimensione e rapporto. Dimensione della testa, luce, sfondo ed espressione sono valutati allo sportello: confronta con la tabella qui sotto.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>
