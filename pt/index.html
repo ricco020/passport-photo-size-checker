@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificar tamanho de foto 3x4 e de passaporte: pixels, mm e DPI (grátis, no navegador)</title>
+<meta name="description" content="Verifique se a sua foto 3x4, de passaporte ou de visto tem o tamanho em pixels e a proporção certos para o Brasil, Portugal, visto Schengen e EUA. A foto não sai do seu aparelho.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · <a href="../es/">Español</a> · Português</p>
+<h1>Verificar tamanho de <span>foto 3x4 e de passaporte</span></h1>
+<p class="lead">Escolha o documento, carregue a sua foto e veja num segundo se o tamanho em pixels e a proporção batem com o formato, e com que qualidade ela vai ser impressa. Tudo acontece no seu navegador: a foto nunca sai do seu aparelho.</p>
+
+<div class="card">
+<label for="doc">Documento</label>
+<select id="doc"></select>
+<label for="f">Foto (JPEG ou PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">Nenhuma foto carregada ainda.</p></div>
+</div>
+
+<h2>Tamanhos usados por este verificador</h2>
+<table>
+<tr><th>Documento</th><th>Tamanho impresso</th><th>Pixels mínimos a 300 DPI</th></tr>
+<tr><td>Brasil, foto 3x4</td><td>30 x 40 mm</td><td>355 x 473 px</td></tr>
+<tr><td>Brasil, passaporte</td><td>50 x 70 mm</td><td>591 x 827 px</td></tr>
+<tr><td>Portugal, passaporte</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Visto Schengen</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>EUA, passaporte e visto</td><td>2 x 2 pol. (51 x 51 mm)</td><td>600 x 600 px (online: quadrada, de 600 a 1200 px)</td></tr>
+</table>
+<p class="note">São os tamanhos habituais de cada formato. Só o formato dos EUA traz aqui a sua regra online oficial. Confirme sempre na página oficial antes do pedido: <a href="https://www.gov.br/pf/pt-br/assuntos/passaporte">Polícia Federal (Brasil)</a>, <a href="https://justica.gov.pt/">Justiça (Portugal)</a>, <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">Departamento de Estado (EUA)</a>. Para um visto Schengen, vale a regra do consulado do país de destino. No Brasil, a foto do passaporte costuma ser tirada no próprio posto da Polícia Federal: confira antes se pedem que você leve uma.</p>
+
+<h2>Como o tamanho de impressão é calculado</h2>
+<p>Uma foto impressa a 300 DPI (o ajuste habitual de uma gráfica) precisa de cerca de 11,8 pixels por milímetro. Uma 3x4 (30 x 40 mm) pede pelo menos 355 x 473 px, uma de 35 x 45 mm 414 x 532 px, e a dos EUA de 2 x 2 polegadas 600 x 600. Abaixo disso, a cópia sai borrada e pode ser recusada. A proporção também precisa bater: 3x4 é 0,750 de largura para 1 de altura, 35 x 45 é 0,778, 50 x 70 é 0,714, e a dos EUA é exatamente quadrada.</p>
+
+<div class="app">
+<p><b>Precisa fazer a foto, não só verificar?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=pt-BR&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-pt">Passport Photo Maker para Android</a> recorta uma selfie nesses tamanhos e proporções de cabeça e monta uma folha para imprimir. Funciona offline.</p>
+</div>
+<p class="note">Próximo passo (em inglês): <a href="../head-size/">calculadora do tamanho da cabeça</a> e <a href="../4x6-print-sheet/">quantas fotos cabem numa cópia 10 x 15 cm (4x6)</a>.</p>
+<p class="note">Feito pela Play3rs. Esta página não guarda nem envia nada.</p>
+<script>
+const D=[
+ {id:"br34",n:"Brasil, foto 3x4 (30 x 40 mm)",w:30,h:40},
+ {id:"br",n:"Brasil, passaporte (50 x 70 mm)",w:50,h:70},
+ {id:"pt",n:"Portugal, passaporte (35 x 45 mm)",w:35,h:45},
+ {id:"sc",n:"Visto Schengen (35 x 45 mm)",w:35,h:45},
+ {id:"us",n:"EUA, passaporte e visto (2 x 2 pol.)",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('Sua foto',W+' x '+H+' px');
+ h+=row('Proporção',have.toFixed(3)+' (necessária '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('Mínimo para imprimir a 300 DPI',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Qualidade de impressão a '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Regra do pedido online','quadrada, de '+d.dig.min+' a '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Regra do pedido online','pelo menos '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Recorte a foto na proporção necessária antes de imprimir, senão a gráfica vai esticá-la ou cortá-la.</p>';
+ h+='<p class="note">Aqui só se verificam tamanho e proporção. O tamanho da cabeça, a luz, o fundo e a expressão são avaliados pelo atendente: compare com a tabela abaixo.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>
