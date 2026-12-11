@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontrola velikosti fotky na pas a občanku 35x45: pixely, mm a DPI (zdarma, v prohlížeči)</title>
+<meta name="description" content="Zkontrolujte, zda má vaše fotka na pas, občanský průkaz nebo vízum správnou velikost v pixelech a správný poměr stran pro Česko, schengenské vízum a USA. Fotka neopustí vaše zařízení.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/cs/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/it/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/passport-photo-size-checker/nl/">
+<link rel="alternate" hreflang="ja" href="https://ricco020.github.io/passport-photo-size-checker/ja/">
+<link rel="alternate" hreflang="ko" href="https://ricco020.github.io/passport-photo-size-checker/ko/">
+<link rel="alternate" hreflang="pl" href="https://ricco020.github.io/passport-photo-size-checker/pl/">
+<link rel="alternate" hreflang="sv" href="https://ricco020.github.io/passport-photo-size-checker/sv/">
+<link rel="alternate" hreflang="tr" href="https://ricco020.github.io/passport-photo-size-checker/tr/">
+<link rel="alternate" hreflang="da" href="https://ricco020.github.io/passport-photo-size-checker/da/">
+<link rel="alternate" hreflang="nb" href="https://ricco020.github.io/passport-photo-size-checker/nb/">
+<link rel="alternate" hreflang="fi" href="https://ricco020.github.io/passport-photo-size-checker/fi/">
+<link rel="alternate" hreflang="cs" href="https://ricco020.github.io/passport-photo-size-checker/cs/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · <a href="../es/">Español</a> · <a href="../pt/">Português</a> · <a href="../fr/">Français</a> · <a href="../de/">Deutsch</a> · <a href="../it/">Italiano</a> · <a href="../nl/">Nederlands</a> · <a href="../ja/">日本語</a> · <a href="../ko/">한국어</a> · <a href="../pl/">Polski</a> · <a href="../sv/">Svenska</a> · <a href="../tr/">Türkçe</a> · <a href="../da/">Dansk</a> · <a href="../nb/">Norsk</a> · <a href="../fi/">Suomi</a> · Čeština</p>
+<h1>Kontrola velikosti <span>fotky na doklady</span></h1>
+<p class="lead">Vyberte doklad, nahrajte fotku a za vteřinu uvidíte, zda velikost v pixelech a poměr stran odpovídají formátu a v jaké kvalitě se vytiskne. Vše probíhá v prohlížeči: fotka nikdy neopustí vaše zařízení.</p>
+
+<div class="card">
+<label for="doc">Doklad</label>
+<select id="doc"></select>
+<label for="f">Fotka (JPEG nebo PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">Zatím není nahrána žádná fotka.</p></div>
+</div>
+
+<h2>Velikosti, které nástroj používá</h2>
+<table>
+<tr><th>Doklad</th><th>Velikost tisku</th><th>Minimum pixelů při 300 DPI</th></tr>
+<tr><td>Česko, pas a občanský průkaz</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Schengenské vízum</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>USA, pas a vízum</td><td>2 x 2 palce (51 x 51 mm)</td><td>600 x 600 px (online: čtverec, 600 až 1200 px)</td></tr>
+</table>
+<p class="note">Jsou to obvyklé velikosti každého formátu. Biometrický pas a občanský průkaz s čipem fotografuje úřad sám: vlastní fotka je potřeba hlavně na víza, cizí pasy a další žádosti. Vždy si ověřte oficiální stránku: <a href="https://portal.gov.cz/">portal.gov.cz</a>, <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">Ministerstvo zahraničí USA</a>. U schengenského víza platí pravidlo konzulátu cílové země.</p>
+
+<h2>Jak se počítá velikost tisku</h2>
+<p>Fotka tištěná při 300 DPI (běžné nastavení fotolabu) potřebuje přibližně 11,8 pixelu na milimetr. Fotka 35 x 45 mm potřebuje nejméně 414 x 532 px, americký formát 2 x 2 palce 600 x 600. Pod touto hodnotou je tisk rozmazaný a může být odmítnut. Musí sedět i poměr stran: 35 x 45 dává 0,778 na šířku ku 1 na výšku, americký formát je přesně čtvercový.</p>
+
+<div class="app">
+<p><b>Potřebujete fotku vyfotit, ne jen zkontrolovat?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=cs&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-cs">Passport Photo Maker pro Android</a> ořízne selfie na tyto velikosti a proporce hlavy a připraví arch k tisku. Funguje offline.</p>
+</div>
+<p class="note">Další krok (anglicky): <a href="../head-size/">výpočet velikosti hlavy</a> a <a href="../4x6-print-sheet/">kolik fotek se vejde na tisk 10 x 15 cm</a>.</p>
+<p class="note">Vytvořil Play3rs. Stránka nic neukládá ani neodesílá.</p>
+<script>
+const D=[
+ {id:"cz",n:"Česko, pas a občanský průkaz (35 x 45 mm)",w:35,h:45},
+ {id:"sc",n:"Schengenské vízum (35 x 45 mm)",w:35,h:45},
+ {id:"us",n:"USA, pas a vízum (2 x 2 palce)",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('Vaše fotka',W+' x '+H+' px');
+ h+=row('Poměr stran',have.toFixed(3)+' (požadováno '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('Minimum pro tisk při 300 DPI',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Kvalita tisku při '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Pravidlo online žádosti','čtverec, '+d.dig.min+' až '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Pravidlo online žádosti','nejméně '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Před tiskem fotku ořízněte na požadovaný poměr stran, jinak ji fotolab roztáhne nebo ořízne.</p>';
+ h+='<p class="note">Zde se kontroluje jen velikost a poměr stran. Velikost hlavy, světlo, pozadí a výraz posuzuje úředník: porovnejte s tabulkou níže.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>
