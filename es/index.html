@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprobar tamaño de foto de pasaporte: píxeles, mm y DPI (gratis, en tu navegador)</title>
+<meta name="description" content="Comprueba si tu foto de pasaporte o de DNI tiene el tamaño en píxeles y la proporción correctos para España, México, Argentina, Colombia, Chile, Perú, EE. UU. y visado Schengen. La foto no sale de tu dispositivo.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · Español</p>
+<h1>Comprobar tamaño de <span>foto de pasaporte</span></h1>
+<p class="lead">Elige el documento, carga tu foto y mira en un segundo si su tamaño en píxeles y su proporción encajan con el formato, y a qué calidad se imprimirá. Todo ocurre en tu navegador: la foto nunca sale de tu dispositivo.</p>
+
+<div class="card">
+<label for="doc">Documento</label>
+<select id="doc"></select>
+<label for="f">Foto (JPEG o PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">Todavía no has cargado ninguna foto.</p></div>
+</div>
+
+<h2>Tamaños que usa este comprobador</h2>
+<table>
+<tr><th>Documento</th><th>Tamaño impreso</th><th>Píxeles mínimos a 300 DPI</th></tr>
+<tr><td>España, pasaporte y DNI</td><td>26 x 32 mm</td><td>308 x 378 px</td></tr>
+<tr><td>México, Argentina, Colombia, Chile, Perú (pasaporte)</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Visado Schengen</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>EE. UU., pasaporte y visado</td><td>2 x 2 in (51 x 51 mm)</td><td>600 x 600 px (en línea: cuadrada, de 600 a 1200 px)</td></tr>
+</table>
+<p class="note">Son los tamaños habituales de cada país. Solo el formato de EE. UU. trae aquí su regla en línea oficial. Confirma siempre en la página oficial antes de presentar la solicitud: <a href="https://www.policia.es/">Policía Nacional (España)</a>, <a href="https://www.gob.mx/sre">SRE (México)</a>, <a href="https://www.argentina.gob.ar/interior/renaper">RENAPER (Argentina)</a>, <a href="https://www.cancilleria.gov.co/">Cancillería (Colombia)</a>, <a href="https://www.registrocivil.cl/">Registro Civil (Chile)</a>, <a href="https://www.gob.pe/migraciones">Migraciones (Perú)</a>, <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">Departamento de Estado (EE. UU.)</a>. Para un visado Schengen, manda el consulado del país al que viajas. En varios de estos países la foto se toma en la propia oficina el día de la cita: revisa antes si te piden traerla.</p>
+
+<h2>Cómo se calcula el tamaño de impresión</h2>
+<p>Una foto impresa a 300 DPI (el ajuste habitual de un laboratorio) necesita unos 11,8 píxeles por milímetro. Una foto de 35 x 45 mm pide al menos 414 x 532 píxeles, una de 26 x 32 mm unos 308 x 378, y la de EE. UU. de 2 x 2 pulgadas 600 x 600. Por debajo, la copia sale borrosa y pueden rechazarla. La proporción también debe coincidir: 35 x 45 es 0,778 de ancho por 1 de alto, 26 x 32 es 0,813, y la de EE. UU. es exactamente cuadrada.</p>
+
+<div class="app">
+<p><b>¿Necesitas hacer la foto, no solo comprobarla?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=es&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-es">Passport Photo Maker para Android</a> recorta un selfie a estos tamaños y proporciones de cabeza y prepara una hoja para imprimir. Funciona sin conexión.</p>
+</div>
+<p class="note">Siguiente paso (en inglés): <a href="../head-size/">calculadora del tamaño de la cabeza</a> y <a href="../4x6-print-sheet/">cuántas fotos caben en una copia de 10 x 15 cm (4x6)</a>.</p>
+<p class="note">Hecho por Play3rs. Esta página no guarda ni envía nada.</p>
+<script>
+const D=[
+ {id:"es",n:"España, pasaporte y DNI (26 x 32 mm)",w:26,h:32},
+ {id:"mx",n:"México, pasaporte (35 x 45 mm)",w:35,h:45},
+ {id:"ar",n:"Argentina, pasaporte (35 x 45 mm)",w:35,h:45},
+ {id:"co",n:"Colombia, pasaporte (35 x 45 mm)",w:35,h:45},
+ {id:"cl",n:"Chile, pasaporte (35 x 45 mm)",w:35,h:45},
+ {id:"pe",n:"Perú, pasaporte (35 x 45 mm)",w:35,h:45},
+ {id:"sc",n:"Visado Schengen (35 x 45 mm)",w:35,h:45},
+ {id:"us",n:"EE. UU., pasaporte y visado (2 x 2 in)",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('Tu foto',W+' x '+H+' px');
+ h+=row('Proporción',have.toFixed(3)+' (necesaria '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('Mínimo para imprimir a 300 DPI',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Calidad de impresión a '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Regla de la solicitud en línea','cuadrada, de '+d.dig.min+' a '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Regla de la solicitud en línea','al menos '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Recorta la foto a la proporción necesaria antes de imprimir, si no el laboratorio la estirará o la cortará.</p>';
+ h+='<p class="note">Aquí solo se comprueban tamaño y proporción. El tamaño de la cabeza, la luz, el fondo y la expresión los revisa el funcionario: compara con la tabla de abajo.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>
