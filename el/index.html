@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Έλεγχος μεγέθους φωτογραφίας διαβατηρίου και ταυτότητας 35x45: pixel, mm και DPI (δωρεάν, στον browser)</title>
+<meta name="description" content="Ελέγξτε αν η φωτογραφία σας για διαβατήριο, ταυτότητα ή βίζα έχει το σωστό μέγεθος σε pixel και τη σωστή αναλογία για την Ελλάδα, τη βίζα Σένγκεν και τις ΗΠΑ. Η φωτογραφία δεν φεύγει από τη συσκευή σας.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/el/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/passport-photo-size-checker/pt/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/it/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/passport-photo-size-checker/nl/">
+<link rel="alternate" hreflang="ja" href="https://ricco020.github.io/passport-photo-size-checker/ja/">
+<link rel="alternate" hreflang="ko" href="https://ricco020.github.io/passport-photo-size-checker/ko/">
+<link rel="alternate" hreflang="pl" href="https://ricco020.github.io/passport-photo-size-checker/pl/">
+<link rel="alternate" hreflang="sv" href="https://ricco020.github.io/passport-photo-size-checker/sv/">
+<link rel="alternate" hreflang="tr" href="https://ricco020.github.io/passport-photo-size-checker/tr/">
+<link rel="alternate" hreflang="da" href="https://ricco020.github.io/passport-photo-size-checker/da/">
+<link rel="alternate" hreflang="nb" href="https://ricco020.github.io/passport-photo-size-checker/nb/">
+<link rel="alternate" hreflang="fi" href="https://ricco020.github.io/passport-photo-size-checker/fi/">
+<link rel="alternate" hreflang="cs" href="https://ricco020.github.io/passport-photo-size-checker/cs/">
+<link rel="alternate" hreflang="el" href="https://ricco020.github.io/passport-photo-size-checker/el/">
+<link rel="alternate" hreflang="ro" href="https://ricco020.github.io/passport-photo-size-checker/ro/">
+<link rel="alternate" hreflang="hu" href="https://ricco020.github.io/passport-photo-size-checker/hu/">
+</head>
+<body><main>
+<p class="note"><a href="../">English</a> · <a href="../es/">Español</a> · <a href="../pt/">Português</a> · <a href="../fr/">Français</a> · <a href="../de/">Deutsch</a> · <a href="../it/">Italiano</a> · <a href="../nl/">Nederlands</a> · <a href="../ja/">日本語</a> · <a href="../ko/">한국어</a> · <a href="../pl/">Polski</a> · <a href="../sv/">Svenska</a> · <a href="../tr/">Türkçe</a> · <a href="../da/">Dansk</a> · <a href="../nb/">Norsk</a> · <a href="../fi/">Suomi</a> · <a href="../cs/">Čeština</a> · Ελληνικά · <a href="../ro/">Română</a> · <a href="../hu/">Magyar</a></p>
+<h1>Έλεγχος μεγέθους <span>φωτογραφίας</span></h1>
+<p class="lead">Επιλέξτε έγγραφο, φορτώστε τη φωτογραφία και δείτε σε ένα δευτερόλεπτο αν το μέγεθος σε pixel και η αναλογία ταιριάζουν στο πρότυπο και με ποια ποιότητα θα εκτυπωθεί. Όλα γίνονται στον browser: η φωτογραφία δεν φεύγει ποτέ από τη συσκευή σας.</p>
+
+<div class="card">
+<label for="doc">Έγγραφο</label>
+<select id="doc"></select>
+<label for="f">Φωτογραφία (JPEG ή PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">Δεν έχει φορτωθεί φωτογραφία ακόμη.</p></div>
+</div>
+
+<h2>Μεγέθη που χρησιμοποιεί το εργαλείο</h2>
+<table>
+<tr><th>Έγγραφο</th><th>Μέγεθος εκτύπωσης</th><th>Ελάχιστα pixel στα 300 DPI</th></tr>
+<tr><td>Ελλάδα, διαβατήριο και ταυτότητα</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>Βίζα Σένγκεν</td><td>35 x 45 mm</td><td>414 x 532 px</td></tr>
+<tr><td>ΗΠΑ, διαβατήριο και βίζα</td><td>2 x 2 ίντσες (51 x 51 mm)</td><td>600 x 600 px (online: τετράγωνη, 600 έως 1200 px)</td></tr>
+</table>
+<p class="note">Αυτά είναι τα συνηθισμένα μεγέθη κάθε προτύπου. Ελέγχετε πάντα την επίσημη σελίδα πριν από την αίτηση: <a href="https://www.passport.gov.gr/">passport.gov.gr</a>, <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">Υπουργείο Εξωτερικών ΗΠΑ</a>. Για βίζα Σένγκεν ισχύει ο κανόνας του προξενείου της χώρας προορισμού.</p>
+
+<h2>Πώς υπολογίζεται το μέγεθος εκτύπωσης</h2>
+<p>Μια φωτογραφία που τυπώνεται στα 300 DPI (η συνηθισμένη ρύθμιση ενός εργαστηρίου) χρειάζεται περίπου 11,8 pixel ανά χιλιοστό. Μια φωτογραφία 35 x 45 mm χρειάζεται τουλάχιστον 414 x 532 px, το αμερικανικό πρότυπο 2 x 2 ιντσών 600 x 600. Κάτω από αυτό η εκτύπωση βγαίνει θολή και μπορεί να απορριφθεί. Και η αναλογία πρέπει να ταιριάζει: 35 x 45 δίνει 0,778 πλάτος προς 1 ύψος, το αμερικανικό πρότυπο είναι ακριβώς τετράγωνο.</p>
+
+<div class="app">
+<p><b>Χρειάζεστε να βγάλετε τη φωτογραφία, όχι μόνο να την ελέγξετε;</b> Το <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=el&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker-el">Passport Photo Maker για Android</a> περικόπτει μια selfie σε αυτά τα μεγέθη και τις αναλογίες κεφαλιού και φτιάχνει φύλλο για εκτύπωση. Λειτουργεί offline.</p>
+</div>
+<p class="note">Επόμενο βήμα (στα αγγλικά): <a href="../head-size/">υπολογισμός μεγέθους κεφαλιού</a> και <a href="../4x6-print-sheet/">πόσες φωτογραφίες χωρούν σε εκτύπωση 10 x 15 cm</a>.</p>
+<p class="note">Δημιουργήθηκε από την Play3rs. Η σελίδα δεν αποθηκεύει και δεν στέλνει τίποτα.</p>
+<script>
+const D=[
+ {id:"gr",n:"Ελλάδα, διαβατήριο και ταυτότητα (35 x 45 mm)",w:35,h:45},
+ {id:"sc",n:"Βίζα Σένγκεν (35 x 45 mm)",w:35,h:45},
+ {id:"us",n:"ΗΠΑ, διαβατήριο και βίζα (2 x 2 ίντσες)",w:50.8,h:50.8,dig:{sq:true,min:600,max:1200}}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('Η φωτογραφία σας',W+' x '+H+' px');
+ h+=row('Αναλογία',have.toFixed(3)+' (απαιτείται '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('Ελάχιστο για εκτύπωση στα 300 DPI',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Ποιότητα εκτύπωσης σε '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Κανόνας online αίτησης','τετράγωνη, '+d.dig.min+' έως '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Κανόνας online αίτησης','τουλάχιστον '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Περικόψτε τη φωτογραφία στη σωστή αναλογία πριν την εκτύπωση, αλλιώς το εργαστήριο θα την τεντώσει ή θα την κόψει.</p>';
+ h+='<p class="note">Εδώ ελέγχονται μόνο το μέγεθος και η αναλογία. Το μέγεθος του κεφαλιού, το φως, το φόντο και η έκφραση κρίνονται από την υπηρεσία: συγκρίνετε με τον πίνακα παρακάτω.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</main>
+</body></html>
