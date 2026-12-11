@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passport Photo Size Checker: pixels, mm and DPI (free, in your browser)</title>
+<meta name="description" content="Check if a passport or visa photo has the right pixel size and aspect ratio for the US, UK, Canada, Schengen and Australia. Runs in your browser, the photo is never uploaded.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+</head>
+<body><main>
+<h1>Passport photo <span>size checker</span></h1>
+<p class="lead">Pick a document, drop your photo, and see in one second if its pixel size and aspect ratio match the official rules, and how big it will print. Everything runs in your browser: the photo never leaves your device.</p>
+
+<div class="card">
+<label for="doc">Document</label>
+<select id="doc"></select>
+<label for="f">Photo (JPEG or PNG)</label>
+<input id="f" type="file" accept="image/*">
+<div id="out"><p class="note">No photo loaded yet.</p></div>
+</div>
+
+<h2>Official sizes used by this checker</h2>
+<table>
+<tr><th>Document</th><th>Print size</th><th>Head size</th><th>Digital (online application)</th></tr>
+<tr><td>US passport</td><td>2 x 2 in (51 x 51 mm)</td><td>1 to 1 3/8 in (25 to 35 mm), chin to top of head</td><td>Square, 600 x 600 to 1200 x 1200 px</td></tr>
+<tr><td>UK passport</td><td>35 x 45 mm</td><td>29 to 34 mm, chin to crown</td><td>At least 600 px wide and 750 px tall</td></tr>
+<tr><td>Canada passport</td><td>50 x 70 mm</td><td>31 to 36 mm, chin to crown</td><td>Not applicable (printed photos)</td></tr>
+<tr><td>Schengen visa / Germany</td><td>35 x 45 mm</td><td>32 to 36 mm, chin to top of head</td><td>Depends on the consulate</td></tr>
+<tr><td>Australia passport</td><td>35 to 40 mm wide, 45 to 50 mm high</td><td>32 to 36 mm, chin to crown</td><td>Depends on the channel</td></tr>
+</table>
+<p class="note">Always confirm on the official page before you apply: <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">US Department of State</a>, <a href="https://www.gov.uk/photos-for-passports">GOV.UK</a>, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html">Government of Canada</a>, <a href="https://www.passport.gov.au/help/passport-photos">Australian Passport Office</a>. For Schengen visas, the consulate of the country you apply to is the reference.</p>
+
+<h2>How the print size is computed</h2>
+<p>A photo printed at 300 DPI (the usual photo lab setting) needs about 11.8 pixels per millimetre. So a 35 x 45 mm photo needs at least 413 x 531 pixels, and a 2 x 2 in US photo needs 600 x 600 pixels. Below that, the print looks soft and may be refused. The aspect ratio must also match: a 35 x 45 photo is 0.778 wide for 1 high, a US photo is exactly square.</p>
+
+<div class="app">
+<p><b>Need to make the photo, not just check it?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsize-checker">Passport Photo Maker for Android</a> crops a selfie to these official sizes and head ratios and lays out a print sheet. It works offline.</p>
+</div>
+<p class="note">Made by Play3rs. This page stores nothing and sends nothing.</p>
+</main>
+<script>
+const D=[
+ {id:"us",n:"US passport (2 x 2 in)",w:51,h:51,dig:{sq:true,min:600,max:1200}},
+ {id:"uk",n:"UK passport (35 x 45 mm)",w:35,h:45,dig:{minW:600,minH:750}},
+ {id:"ca",n:"Canada passport (50 x 70 mm)",w:50,h:70},
+ {id:"sc",n:"Schengen visa / Germany (35 x 45 mm)",w:35,h:45},
+ {id:"au",n:"Australia passport (35 x 45 mm)",w:35,h:45}
+];
+const sel=document.getElementById('doc');
+D.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.n;sel.appendChild(o)});
+let img=null;
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ if(!img)return;
+ const d=D.find(x=>x.id===sel.value),W=img.naturalWidth,H=img.naturalHeight;
+ const need=d.w/d.h,have=W/H,dev=Math.abs(have-need)/need*100;
+ const pxW=Math.ceil(d.w/25.4*300),pxH=Math.ceil(d.h/25.4*300);
+ const dpi=Math.min(W/(d.w/25.4),H/(d.h/25.4));
+ let h=row('Your photo',W+' x '+H+' px');
+ h+=row('Aspect ratio',have.toFixed(3)+' (needed '+need.toFixed(3)+')',dev<=1.5?'pass':'fail');
+ h+=row('Minimum for a 300 DPI print',pxW+' x '+pxH+' px',(W>=pxW&&H>=pxH)?'pass':'fail');
+ h+=row('Print quality at '+d.w+' x '+d.h+' mm',Math.round(dpi)+' DPI',dpi>=300?'pass':'fail');
+ if(d.dig){let ok;
+  if(d.dig.sq){ok=W===H&&W>=d.dig.min&&W<=d.dig.max;h+=row('Online application rule','square, '+d.dig.min+' to '+d.dig.max+' px',ok?'pass':'fail')}
+  else{ok=W>=d.dig.minW&&H>=d.dig.minH;h+=row('Online application rule','at least '+d.dig.minW+' x '+d.dig.minH+' px',ok?'pass':'fail')}}
+ if(dev>1.5)h+='<p class="note">Crop the photo to the needed ratio before printing, otherwise the lab will stretch or cut it.</p>';
+ h+='<p class="note">This checks size and ratio only. Head size, lighting, background and expression are checked by the officer: compare with the table below.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.getElementById('f').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);img=new Image();img.onload=run;img.src=u});
+sel.addEventListener('change',run);
+</script>
+</body></html>
