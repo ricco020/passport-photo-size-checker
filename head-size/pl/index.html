@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rozmiar głowy na zdjęciu do paszportu: obliczenie w mm (Wielka Brytania, USA, Kanada, Francja)</title>
+<meta name="description" content="Zmierz głowę od czubka włosów do brody w pikselach i zobacz jej wysokość w mm na tle oficjalnego zakresu dla paszportu. Za darmo, w przeglądarce.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/head-size/pl/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/head-size/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/head-size/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/head-size/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/passport-photo-size-checker/head-size/pt/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/head-size/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/head-size/it/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/passport-photo-size-checker/head-size/nl/">
+<link rel="alternate" hreflang="pl" href="https://ricco020.github.io/passport-photo-size-checker/head-size/pl/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/passport-photo-size-checker/head-size/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+</head>
+<body><main>
+<h1>Kalkulator <span>rozmiaru głowy</span> na zdjęciu do paszportu</h1>
+<p class="lead">Urzędy paszportowe odrzucają zdjęcia, na których twarz jest za mała albo za duża. Wpisz wysokość zdjęcia oraz miejsce, gdzie zaczyna się i kończy głowa, a zobaczysz wysokość głowy w milimetrach na tle oficjalnego zakresu.</p>
+<div class="card">
+<label for="doc">Dokument</label>
+<select id="doc"></select>
+<label for="ph">Wysokość zdjęcia w pikselach</label>
+<input id="ph" type="number" min="1" value="1000" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<label for="top">Czubek włosów (piksele od górnej krawędzi)</label>
+<input id="top" type="number" min="0" value="150" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<label for="chin">Dół brody (piksele od górnej krawędzi)</label>
+<input id="chin" type="number" min="1" value="780" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<div id="out"></div>
+</div>
+<h2>Oficjalna wysokość głowy</h2>
+<table>
+<tr><th>Dokument</th><th>Zdjęcie</th><th>Głowa, od czubka włosów do brody</th><th>Źródło</th></tr>
+<tr><td>Paszport brytyjski</td><td>35 x 45 mm</td><td>29 do 34 mm</td><td><a href="https://www.gov.uk/photos-for-passports/photo-requirements" rel="noopener">GOV.UK</a></td></tr>
+<tr><td>Francuski paszport i dowód osobisty</td><td>35 x 45 mm</td><td>32 do 36 mm</td><td><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10619" rel="noopener">Service-Public.gouv.fr</a></td></tr>
+<tr><td>Paszport kanadyjski</td><td>50 x 70 mm</td><td>31 do 36 mm</td><td>Canada.ca</td></tr>
+<tr><td>Paszport i wiza USA</td><td>2 x 2 in (51 x 51 mm)</td><td>1 do 1 3/8 in (25 do 35 mm)</td><td><a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" rel="noopener">travel.state.gov</a></td></tr>
+</table>
+<p class="note">Przepisy się zmieniają: przed drukiem sprawdź oficjalną stronę. Kalkulator wykonuje tylko rachunek: głowa w mm = (broda - czubek) / wysokość zdjęcia x wysokość zdjęcia w mm.</p>
+<h2>Jak odczytać piksele</h2>
+<p>Otwórz zdjęcie w edytorze lub galerii, która pokazuje współrzędne w pikselach, zanotuj pionową pozycję czubka włosów i dołu brody oraz całkowitą wysokość zdjęcia. Objętość włosów liczy się w zasadzie brytyjskiej: mierz prawdziwą linię włosów, nie czaszkę.</p>
+<p>Rozmiar pliku już sprawdzony? Użyj <a href="../../pl/">sprawdzarki rozmiaru zdjęcia do dokumentów</a> dla pikseli, mm i DPI.</p>
+<p class="note">Drukujesz w kiosku? Zobacz, <a href="../../4x6-print-sheet/pl/">ile zdjęć do dokumentów zmieści się na odbitce 10x15</a> dla Twojego kraju.</p>
+<div class="app">
+<p><b>Chcesz gotowe kadrowanie?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=pl&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dhead-size-pl">Passport Photo Maker na Androida</a> umieszcza głowę w oficjalnej ramce każdego kraju i tworzy arkusz do druku. Działa offline.</p>
+</div>
+<p class="note">Przygotowane przez Play3rs. Ta strona niczego nie zapisuje ani nie wysyła.</p>
+</main>
+<script>
+const D=[
+ {n:"Paszport Wielka Brytania (35 x 45 mm)",h:45,lo:29,hi:34},
+ {n:"Paszport / dowód Francja (35 x 45 mm)",h:45,lo:32,hi:36},
+ {n:"Paszport Kanada (50 x 70 mm)",h:70,lo:31,hi:36},
+ {n:"Paszport / wiza USA (2 x 2 in)",h:50.8,lo:25,hi:35}
+];
+const sel=document.getElementById('doc');
+D.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=d.n;sel.appendChild(o)});
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ const d=D[+sel.value],H=+document.getElementById('ph').value,t=+document.getElementById('top').value,c=+document.getElementById('chin').value;
+ const o=document.getElementById('out');
+ if(!(H>0)||!(c>t)||c>H||t<0){o.innerHTML='<p class="note">Wpisz wysokość zdjęcia, a potem pozycję brody poniżej czubka włosów i wewnątrz zdjęcia.</p>';return}
+ const mm=(c-t)/H*d.h,pc=(c-t)/H*100,ok=mm>=d.lo&&mm<=d.hi;
+ let h=row("Wysokość głowy",mm.toFixed(1).replace('.',',')+' mm',ok?'pass':'fail');
+ h+=row("Udział w wysokości zdjęcia",pc.toFixed(0)+' %');
+ h+=row("Oficjalny zakres",d.lo+" do "+d.hi+' mm');
+ h+=row("Wynik",ok?"w zakresie":(mm<d.lo?"za mała: przytnij ciaśniej":"za duża: zostaw więcej miejsca"),ok?'pass':'fail');
+ o.innerHTML=h;
+}
+['doc','ph','top','chin'].forEach(i=>document.getElementById(i).addEventListener('input',run));
+run();
+</script>
+</body></html>

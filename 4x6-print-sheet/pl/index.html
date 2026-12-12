@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ile zdjęć do paszportu zmieści się na odbitce 10x15? Układ dla 61 krajów</title>
+<meta name="description" content="Wybierz kraj albo wpisz rozmiar w mm: zobacz, ile zdjęć do dokumentów zmieści się na odbitce 10 x 15 cm (4x6 cala), w jakiej orientacji, z rysunkiem arkusza. Za darmo, w przeglądarce.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/pl/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/pt/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/it/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/nl/">
+<link rel="alternate" hreflang="pl" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/pl/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/passport-photo-size-checker/4x6-print-sheet/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+.sheet{position:relative;background:#fff;border:2px solid var(--ink);margin:16px auto;max-width:100%}
+.ph{position:absolute;background:#e9dfcc;border:1px dashed var(--stamp)}
+.big{font:800 44px/1 Fraunces,serif;color:var(--stamp)}
+input[type=number]{width:110px;font:inherit;padding:8px;border:1.5px solid var(--ink)}
+</style>
+</head>
+<body><main>
+<h1>Ile zdjęć do dokumentów zmieści się na <span>odbitce 10x15</span>?</h1>
+<p class="lead">Odbitka 10 x 15 cm (4x6 cala) kosztuje niewiele w punkcie foto lub w kiosku do druku zdjęć. Gdy zmieścisz na niej kilka zdjęć do dokumentów, zostaną Ci zapasowe na kolejny wniosek. Wybierz dokument, aby zobaczyć, ile zdjęć się zmieści i jak będą ułożone.</p>
+<div class="card">
+<label for="doc">Dokument</label>
+<select id="doc"><option value="0">Wielka Brytania (35 x 45 mm)</option><option value="1">Francja (35 x 45 mm)</option><option value="2">Kanada (50 x 70 mm)</option><option value="3">UE / Schengen (35 x 45 mm)</option><option value="4" selected>Stany Zjednoczone (50,8 x 50,8 mm)</option><option value="5">Indie (50,8 x 50,8 mm)</option><option value="6">Indie · zdjęcie paszportowe (35 x 45 mm)</option><option value="7">Niemcy (35 x 45 mm)</option><option value="8">Chiny (33 x 48 mm)</option><option value="9">Japonia (35 x 45 mm)</option><option value="10">Japonia · zdjęcie do CV 履歴書 (30 x 40 mm)</option><option value="11">Brazylia (50 x 70 mm)</option><option value="12">Brazylia · zdjęcie 3x4 (30 x 40 mm)</option><option value="13">Rosja (35 x 45 mm)</option><option value="14">Indonezja (40 x 60 mm)</option><option value="15">Australia (35 x 45 mm)</option><option value="16">Nowa Zelandia (35 x 45 mm)</option><option value="17">Meksyk (35 x 45 mm)</option><option value="18">Hiszpania (26 x 32 mm)</option><option value="19">Włochy (35 x 45 mm)</option><option value="20">Holandia (35 x 45 mm)</option><option value="21">Szwecja (35 x 45 mm)</option><option value="22">Norwegia (35 x 45 mm)</option><option value="23">Polska (35 x 45 mm)</option><option value="24">Turcja (50 x 60 mm)</option><option value="25">Portugalia (35 x 45 mm)</option><option value="26">Irlandia (35 x 45 mm)</option><option value="27">Belgia (35 x 45 mm)</option><option value="28">Szwajcaria (35 x 45 mm)</option><option value="29">Austria (35 x 45 mm)</option><option value="30">Dania (35 x 45 mm)</option><option value="31">Finlandia (36 x 47 mm)</option><option value="32">Grecja (35 x 45 mm)</option><option value="33">Czechy (35 x 45 mm)</option><option value="34">Rumunia (35 x 45 mm)</option><option value="35">Węgry (35 x 45 mm)</option><option value="36">Ukraina (35 x 45 mm)</option><option value="37">Egipt (35 x 45 mm)</option><option value="38">Nigeria (35 x 45 mm)</option><option value="39">Republika Południowej Afryki (35 x 45 mm)</option><option value="40">Arabia Saudyjska (35 x 45 mm)</option><option value="41">Zjednoczone Emiraty Arabskie (35 x 45 mm)</option><option value="42">Katar (35 x 45 mm)</option><option value="43">Maroko (35 x 45 mm)</option><option value="44">Kenia (35 x 45 mm)</option><option value="45">Izrael (35 x 45 mm)</option><option value="46">Korea Południowa (35 x 45 mm)</option><option value="47">Tajlandia (35 x 45 mm)</option><option value="48">Wietnam (40 x 60 mm)</option><option value="49">Filipiny (35 x 45 mm)</option><option value="50">Filipiny · zdjęcie legitymacyjne 1x1 (25,4 x 25,4 mm)</option><option value="51">Hongkong · paszport SAR (40 x 50 mm)</option><option value="52">Malezja (35 x 50 mm)</option><option value="53">Singapur (35 x 45 mm)</option><option value="54">Pakistan (35 x 45 mm)</option><option value="55">Bangladesz (35 x 45 mm)</option><option value="56">Nepal (35 x 45 mm)</option><option value="57">Argentyna (35 x 45 mm)</option><option value="58">Chile (35 x 45 mm)</option><option value="59">Kolumbia (35 x 45 mm)</option><option value="60">Peru (35 x 45 mm)</option><option value="c">Własny rozmiar w mm</option></select>
+<div id="cust" hidden><label>Szerokość i wysokość (mm)</label><input id="cw" type="number" min="5" step="any" value="35"> x <input id="chh" type="number" min="5" step="any" value="45"></div>
+<p><span class="big" id="n">0</span> zdjęć na odbitce 10x15</p>
+<div class="row"><span>Układ</span><b id="lay">-</b></div>
+<div class="row"><span>Orientacja arkusza</span><b id="ori">-</b></div>
+<div class="row"><span>Odstęp między zdjęciami</span><b id="gap">-</b></div>
+<div class="row"><span>Rozmiar zdjęcia przy 300 DPI</span><b id="px">-</b></div>
+<div id="sheet" class="sheet" aria-hidden="true"></div>
+</div>
+<h2>Jak wybierany jest układ</h2>
+<p>Arkusz ma 6 x 4 cale przy 300 DPI, czyli 1 800 x 1 200 pikseli. Każde zdjęcie jest przeliczane na piksele w tej samej rozdzielczości (35 mm to 413 px). Kalkulator sprawdza arkusz poziomo i pionowo, najpierw z odstępem około 1 mm (12 px) między zdjęciami, by łatwo je wyciąć, potem krawędź przy krawędzi. Zostaje układ, który mieści najwięcej zdjęć, a odstęp znika tylko wtedy, gdy kosztowałby jedno zdjęcie. Kolumny = (szerokość arkusza + odstęp) / (szerokość zdjęcia + odstęp), zaokrąglone w dół, i tak samo dla rzędów.</p>
+<p>Drukuj plik w skali 100 % lub „rzeczywisty rozmiar”, nigdy z opcją „dopasuj do strony”, bo każde zdjęcie się zmniejszy i zostanie odrzucone.</p>
+<h2>Wszystkie 61 formatów w jednym miejscu</h2>
+<table><tr><th>Rozmiar zdjęcia</th><th>Na odbitce 10x15</th><th>Używają</th></tr>
+<tr><td>35 x 45 mm</td><td><b>8</b> (4 x 2)</td><td>Wielka Brytania, Francja, UE / Schengen, Indie · zdjęcie paszportowe, Niemcy, Japonia oraz inne (40)</td></tr>
+<tr><td>50 x 70 mm</td><td><b>4</b> (2 x 2)</td><td>Kanada, Brazylia</td></tr>
+<tr><td>2 x 2 in</td><td><b>6</b> (3 x 2, krawędź przy krawędzi)</td><td>Stany Zjednoczone, Indie</td></tr>
+<tr><td>30 x 40 mm</td><td><b>10</b> (5 x 2, krawędź przy krawędzi)</td><td>Japonia · zdjęcie do CV 履歴書, Brazylia · zdjęcie 3x4</td></tr>
+<tr><td>40 x 60 mm</td><td><b>4</b> (2 x 2)</td><td>Indonezja, Wietnam</td></tr>
+<tr><td>33 x 48 mm</td><td><b>9</b> (3 x 3)</td><td>Chiny</td></tr>
+<tr><td>26 x 32 mm</td><td><b>15</b> (5 x 3)</td><td>Hiszpania</td></tr>
+<tr><td>50 x 60 mm</td><td><b>4</b> (2 x 2)</td><td>Turcja</td></tr>
+<tr><td>36 x 47 mm</td><td><b>8</b> (4 x 2)</td><td>Finlandia</td></tr>
+<tr><td>1 x 1 in</td><td><b>24</b> (6 x 4, krawędź przy krawędzi)</td><td>Filipiny · zdjęcie legitymacyjne 1x1</td></tr>
+<tr><td>40 x 50 mm</td><td><b>6</b> (3 x 2)</td><td>Hongkong · paszport SAR</td></tr>
+<tr><td>35 x 50 mm</td><td><b>8</b> (4 x 2)</td><td>Malezja</td></tr>
+</table>
+<p class="note">Rozmiary pochodzą z oficjalnych stron podanych w aplikacji dla każdego dokumentu. Masz wątpliwości co do zdjęcia? Sprawdź je w <a href="../../pl/">sprawdzarce rozmiaru zdjęcia do dokumentów</a>.</p>
+<div class="app">
+<p><b>Chcesz gotowy arkusz?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=pl&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3D4x6-print-sheet-pl">Passport Photo Maker na Androida</a> przycina selfie do oficjalnego rozmiaru i tworzy dokładnie taki arkusz 10x15 z liniami cięcia, jako JPEG 300 DPI albo PDF A4. Podgląd jest za darmo, w aplikacji płacisz tylko za eksportowane pliki (pojedyncze zdjęcie lub arkusz). Przetwarzanie odbywa się na Twoim telefonie.</p>
+</div>
+</main>
+<script>
+const D=[["United Kingdom", 35.0, 45.0], ["France", 35.0, 45.0], ["Canada", 50.0, 70.0], ["EU / Schengen", 35.0, 45.0], ["United States", 50.8, 50.8], ["India", 50.8, 50.8], ["India · passport size photo", 35.0, 45.0], ["Germany", 35.0, 45.0], ["China", 33.0, 48.0], ["Japan", 35.0, 45.0], ["Japan · 履歴書 resume photo", 30.0, 40.0], ["Brazil", 50.0, 70.0], ["Brasil · foto 3x4", 30.0, 40.0], ["Russia", 35.0, 45.0], ["Indonesia", 40.0, 60.0], ["Australia", 35.0, 45.0], ["New Zealand", 35.0, 45.0], ["Mexico", 35.0, 45.0], ["Spain", 26.0, 32.0], ["Italy", 35.0, 45.0], ["Netherlands", 35.0, 45.0], ["Sweden", 35.0, 45.0], ["Norway", 35.0, 45.0], ["Poland", 35.0, 45.0], ["Türkiye", 50.0, 60.0], ["Portugal", 35.0, 45.0], ["Ireland", 35.0, 45.0], ["Belgium", 35.0, 45.0], ["Switzerland", 35.0, 45.0], ["Austria", 35.0, 45.0], ["Denmark", 35.0, 45.0], ["Finland", 36.0, 47.0], ["Greece", 35.0, 45.0], ["Czechia", 35.0, 45.0], ["Romania", 35.0, 45.0], ["Hungary", 35.0, 45.0], ["Ukraine", 35.0, 45.0], ["Egypt", 35.0, 45.0], ["Nigeria", 35.0, 45.0], ["South Africa", 35.0, 45.0], ["Saudi Arabia", 35.0, 45.0], ["United Arab Emirates", 35.0, 45.0], ["Qatar", 35.0, 45.0], ["Morocco", 35.0, 45.0], ["Kenya", 35.0, 45.0], ["Israel", 35.0, 45.0], ["South Korea", 35.0, 45.0], ["Thailand", 35.0, 45.0], ["Vietnam", 40.0, 60.0], ["Philippines", 35.0, 45.0], ["Philippines · 1x1 ID picture", 25.4, 25.4], ["Hong Kong · HKSAR passport", 40.0, 50.0], ["Malaysia", 35.0, 50.0], ["Singapore", 35.0, 45.0], ["Pakistan", 35.0, 45.0], ["Bangladesh", 35.0, 45.0], ["Nepal", 35.0, 45.0], ["Argentina", 35.0, 45.0], ["Chile", 35.0, 45.0], ["Colombia", 35.0, 45.0], ["Peru", 35.0, 45.0]];
+const $=id=>document.getElementById(id);
+function fit(sw,sh,pw,ph,gap){return {sw,sh,gap,cols:Math.max(0,Math.floor((sw+gap)/(pw+gap))),rows:Math.max(0,Math.floor((sh+gap)/(ph+gap)))}}
+function best(wMm,hMm,dpi){dpi=dpi||300;const pw=Math.round(wMm/25.4*dpi),ph=Math.round(hMm/25.4*dpi);let b=null;
+ for(const gap of [12,0])for(const l of [fit(dpi*6,dpi*4,pw,ph,gap),fit(dpi*4,dpi*6,pw,ph,gap)])if(!b||l.cols*l.rows>b.cols*b.rows)b=l;
+ b.pw=pw;b.ph=ph;b.count=b.cols*b.rows;return b}
+function render(){
+ const v=$("doc").value;$("cust").hidden=v!=="c";
+ const w=v==="c"?+$("cw").value:D[v][1],h=v==="c"?+$("chh").value:D[v][2];
+ if(!(w>0&&h>0)){$("n").textContent="0";return}
+ const b=best(w,h);
+ $("n").textContent=b.count;$("lay").textContent=b.cols+" x "+b.rows+" (kolumny x rz\u0119dy)";
+ $("ori").textContent=b.sw>b.sh?"poziomo (15 x 10 cm)":"pionowo (10 x 15 cm)";
+ $("gap").textContent=b.count?(b.gap?"około 1 mm":"brak, krawędź przy krawędzi"):"-";
+ $("px").textContent=b.pw+" x "+b.ph+" px";
+ const s=$("sheet");const W=b.sw/1800*(b.sw>b.sh?360:240),sc=W/b.sw;
+ s.style.width=W+"px";s.style.height=(b.sh*sc)+"px";s.innerHTML="";
+ const gw=b.cols*b.pw+(b.cols-1)*b.gap,gh=b.rows*b.ph+(b.rows-1)*b.gap,ox=(b.sw-gw)/2,oy=(b.sh-gh)/2;
+ for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){const d=document.createElement("div");d.className="ph";
+  d.style.left=(ox+c*(b.pw+b.gap))*sc+"px";d.style.top=(oy+r*(b.ph+b.gap))*sc+"px";d.style.width=b.pw*sc+"px";d.style.height=b.ph*sc+"px";s.appendChild(d)}
+}
+["doc","cw","chh"].forEach(i=>$(i).addEventListener("input",render));render();
+if(typeof module!=="undefined")module.exports={best,D};
+</script>
+</body>
+</html>
