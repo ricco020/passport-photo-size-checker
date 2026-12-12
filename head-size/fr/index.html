@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taille de la tête sur une photo d’identité : calcul en mm (France, Royaume-Uni, États-Unis, Canada)</title>
+<meta name="description" content="Mesurez la tête du haut des cheveux au menton en pixels et obtenez sa hauteur en mm, comparée à la plage officielle (32 à 36 mm en France). Gratuit, dans le navigateur.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/head-size/fr/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/head-size/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/head-size/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/head-size/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/passport-photo-size-checker/head-size/pt/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/head-size/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/head-size/it/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/passport-photo-size-checker/head-size/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+</head>
+<body><main>
+<h1>Calcul de la <span>taille de la tête</span> sur une photo d’identité</h1>
+<p class="lead">Les services de passeport refusent les photos où le visage est trop petit ou trop grand. Saisissez la hauteur de votre photo et la position du haut de la tête et du menton : vous voyez la hauteur de la tête en millimètres face à la plage officielle.</p>
+<div class="card">
+<label for="doc">Document</label>
+<select id="doc"></select>
+<label for="ph">Hauteur de la photo en pixels</label>
+<input id="ph" type="number" min="1" value="1000" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<label for="top">Haut des cheveux (pixels depuis le bord supérieur)</label>
+<input id="top" type="number" min="0" value="150" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<label for="chin">Bas du menton (pixels depuis le bord supérieur)</label>
+<input id="chin" type="number" min="1" value="780" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<div id="out"></div>
+</div>
+<h2>Hauteur officielle de la tête</h2>
+<table>
+<tr><th>Document</th><th>Photo</th><th>Tête, du haut des cheveux au menton</th><th>Source</th></tr>
+<tr><td>Passeport britannique</td><td>35 x 45 mm</td><td>29 à 34 mm</td><td><a href="https://www.gov.uk/photos-for-passports/photo-requirements" rel="noopener">GOV.UK</a></td></tr>
+<tr><td>Passeport et carte d’identité français</td><td>35 x 45 mm</td><td>32 à 36 mm</td><td><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10619" rel="noopener">Service-Public.gouv.fr</a></td></tr>
+<tr><td>Passeport canadien</td><td>50 x 70 mm</td><td>31 à 36 mm</td><td>Canada.ca</td></tr>
+<tr><td>Passeport et visa américains</td><td>2 x 2 po (51 x 51 mm)</td><td>1 à 1 3/8 po (25 à 35 mm)</td><td><a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" rel="noopener">travel.state.gov</a></td></tr>
+</table>
+<p class="note">Les règles changent : vérifiez la page officielle avant d’imprimer. Le calcul ne fait que l’arithmétique : tête en mm = (menton - haut) / hauteur de la photo x hauteur de la photo en mm.</p>
+<h2>Comment relever les pixels</h2>
+<p>Ouvrez la photo dans un éditeur ou une galerie qui affiche les coordonnées en pixels, notez la position verticale du haut des cheveux et du bas du menton, ainsi que la hauteur totale de la photo. Le volume des cheveux compte pour la règle britannique : mesurez la vraie ligne des cheveux, pas le crâne.</p>
+<p>Taille du fichier déjà vérifiée ? Utilisez le <a href="../../fr/">vérificateur de taille de photo d’identité</a> pour les pixels, les mm et les DPI.</p>
+<p class="note">Impression en borne ? Voyez <a href="../../4x6-print-sheet/fr/">combien de photos d’identité tiennent sur un tirage 10x15</a> pour votre pays.</p>
+<div class="app">
+<p><b>Vous voulez le recadrage tout fait ?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=fr&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dhead-size-fr">Passport Photo Maker pour Android</a> place la tête dans le cadre officiel de chaque pays et compose une planche à imprimer. L’app fonctionne hors ligne.</p>
+</div>
+<p class="note">Réalisé par Play3rs. Cette page n’enregistre rien et n’envoie rien.</p>
+</main>
+<script>
+const D=[
+ {n:"Passeport britannique (35 x 45 mm)",h:45,lo:29,hi:34},
+ {n:"Passeport / CNI France (35 x 45 mm)",h:45,lo:32,hi:36},
+ {n:"Passeport Canada (50 x 70 mm)",h:70,lo:31,hi:36},
+ {n:"Passeport / visa États-Unis (2 x 2 po)",h:50.8,lo:25,hi:35}
+];
+const sel=document.getElementById('doc');
+D.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=d.n;sel.appendChild(o)});
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ const d=D[+sel.value],H=+document.getElementById('ph').value,t=+document.getElementById('top').value,c=+document.getElementById('chin').value;
+ const o=document.getElementById('out');
+ if(!(H>0)||!(c>t)||c>H||t<0){o.innerHTML='<p class="note">Saisissez la hauteur de la photo, puis une position du menton sous le haut des cheveux et dans la photo.</p>';return}
+ const mm=(c-t)/H*d.h,pc=(c-t)/H*100,ok=mm>=d.lo&&mm<=d.hi;
+ let h=row("Hauteur de la tête",mm.toFixed(1).replace('.',',')+' mm',ok?'pass':'fail');
+ h+=row("Part de la hauteur de la photo",pc.toFixed(0)+' %');
+ h+=row("Plage officielle",d.lo+" \u00e0 "+d.hi+' mm');
+ h+=row("Résultat",ok?"dans la plage":(mm<d.lo?"trop petite : recadrez plus serré":"trop grande : laissez plus d’espace"),ok?'pass':'fail');
+ o.innerHTML=h;
+}
+['doc','ph','top','chin'].forEach(i=>document.getElementById(i).addEventListener('input',run));
+run();
+</script>
+</body></html>

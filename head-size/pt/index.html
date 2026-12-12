@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tamanho da cabeça na foto de passaporte: cálculo em mm (EUA, Reino Unido, Canadá, França)</title>
+<meta name="description" content="Meça a cabeça do topo do cabelo até o queixo em pixels e veja a altura em mm comparada à faixa oficial do passaporte. Grátis, no navegador.">
+<link rel="canonical" href="https://ricco020.github.io/passport-photo-size-checker/head-size/pt/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/passport-photo-size-checker/head-size/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/passport-photo-size-checker/head-size/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/passport-photo-size-checker/head-size/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/passport-photo-size-checker/head-size/pt/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/passport-photo-size-checker/head-size/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/passport-photo-size-checker/head-size/it/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/passport-photo-size-checker/head-size/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f1e7;--stamp:#b23a2b;--ok:#1d6b46;--line:#d9cfbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#efe4cf 0,transparent 45%);color:var(--ink);font:17px/1.6 "IBM Plex Sans",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--stamp)}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lead{font-size:18px;max-width:60ch}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0}
+label{font-weight:600;display:block;margin:10px 0 4px}
+select,input[type=file]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--ink);background:#fff}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0}
+.row b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--stamp);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fraunces,serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--stamp)}
+.app{border-left:5px solid var(--stamp);padding:6px 0 6px 16px;margin-top:30px}
+</style>
+</head>
+<body><main>
+<h1>Calculadora do <span>tamanho da cabeça</span> na foto de passaporte</h1>
+<p class="lead">Os órgãos de passaporte recusam fotos em que o rosto está pequeno ou grande demais. Informe a altura da foto e onde a cabeça começa e termina, e veja a altura da cabeça em milímetros comparada à faixa oficial.</p>
+<div class="card">
+<label for="doc">Documento</label>
+<select id="doc"></select>
+<label for="ph">Altura da foto em pixels</label>
+<input id="ph" type="number" min="1" value="1000" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<label for="top">Topo do cabelo (pixels a partir da borda superior)</label>
+<input id="top" type="number" min="0" value="150" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<label for="chin">Base do queixo (pixels a partir da borda superior)</label>
+<input id="chin" type="number" min="1" value="780" style="width:100%;font:inherit;padding:10px;border:1.5px solid #14213d">
+<div id="out"></div>
+</div>
+<h2>Altura oficial da cabeça</h2>
+<table>
+<tr><th>Documento</th><th>Foto</th><th>Cabeça, do topo do cabelo ao queixo</th><th>Fonte</th></tr>
+<tr><td>Passaporte britânico</td><td>35 x 45 mm</td><td>29 a 34 mm</td><td><a href="https://www.gov.uk/photos-for-passports/photo-requirements" rel="noopener">GOV.UK</a></td></tr>
+<tr><td>Passaporte e identidade franceses</td><td>35 x 45 mm</td><td>32 a 36 mm</td><td><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10619" rel="noopener">Service-Public.gouv.fr</a></td></tr>
+<tr><td>Passaporte canadense</td><td>50 x 70 mm</td><td>31 a 36 mm</td><td>Canada.ca</td></tr>
+<tr><td>Passaporte e visto dos EUA</td><td>2 x 2 pol. (51 x 51 mm)</td><td>1 a 1 3/8 pol. (25 a 35 mm)</td><td><a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" rel="noopener">travel.state.gov</a></td></tr>
+</table>
+<p class="note">As regras mudam: confira a página oficial antes de imprimir. A calculadora faz apenas a conta: cabeça em mm = (queixo - topo) / altura da foto x altura da foto em mm.</p>
+<h2>Como ler os pixels</h2>
+<p>Abra a foto em qualquer editor ou galeria que mostre as coordenadas em pixels, anote a posição vertical do topo do cabelo e da base do queixo, e a altura total da foto. O volume do cabelo conta na regra britânica: meça a linha real do cabelo, não o crânio.</p>
+<p>Já conferiu o tamanho do arquivo? Use o <a href="../../pt/">verificador de tamanho de foto de documento</a> para pixels, mm e DPI.</p>
+<p class="note">Vai imprimir num totem? Veja <a href="../../4x6-print-sheet/pt/">quantas fotos de documento cabem numa revelação 10x15</a> para o seu país.</p>
+<div class="app">
+<p><b>Quer o recorte pronto?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.passportphoto&amp;hl=pt-BR&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dhead-size-pt">Passport Photo Maker para Android</a> posiciona a cabeça dentro da moldura oficial de cada país e monta uma folha para imprimir. Funciona offline.</p>
+</div>
+<p class="note">Feito por Play3rs. Esta página não guarda nem envia nada.</p>
+</main>
+<script>
+const D=[
+ {n:"Passaporte Reino Unido (35 x 45 mm)",h:45,lo:29,hi:34},
+ {n:"Passaporte / identidade França (35 x 45 mm)",h:45,lo:32,hi:36},
+ {n:"Passaporte Canadá (50 x 70 mm)",h:70,lo:31,hi:36},
+ {n:"Passaporte / visto EUA (2 x 2 pol.)",h:50.8,lo:25,hi:35}
+];
+const sel=document.getElementById('doc');
+D.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=d.n;sel.appendChild(o)});
+function row(k,v,c){return '<div class="row"><span>'+k+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b></div>'}
+function run(){
+ const d=D[+sel.value],H=+document.getElementById('ph').value,t=+document.getElementById('top').value,c=+document.getElementById('chin').value;
+ const o=document.getElementById('out');
+ if(!(H>0)||!(c>t)||c>H||t<0){o.innerHTML='<p class="note">Informe a altura da foto e depois uma posição do queixo abaixo do topo do cabelo e dentro da foto.</p>';return}
+ const mm=(c-t)/H*d.h,pc=(c-t)/H*100,ok=mm>=d.lo&&mm<=d.hi;
+ let h=row("Altura da cabeça",mm.toFixed(1).replace('.',',')+' mm',ok?'pass':'fail');
+ h+=row("Parte da altura da foto",pc.toFixed(0)+' %');
+ h+=row("Faixa oficial",d.lo+" a "+d.hi+' mm');
+ h+=row("Resultado",ok?"dentro da faixa":(mm<d.lo?"pequena demais: recorte mais perto":"grande demais: deixe mais espaço"),ok?'pass':'fail');
+ o.innerHTML=h;
+}
+['doc','ph','top','chin'].forEach(i=>document.getElementById(i).addEventListener('input',run));
+run();
+</script>
+</body></html>
